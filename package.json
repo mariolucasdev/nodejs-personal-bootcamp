@@ -1,0 +1,27 @@
+{
+  "name": "nodejs-personal-bootcamp",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mariolucasdev/nodejs-personal-bootcamp.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/mariolucasdev/nodejs-personal-bootcamp/issues"
+  },
+  "homepage": "https://github.com/mariolucasdev/nodejs-personal-bootcamp#readme",
+  "devDependencies": {
+    "@types/node": "^26.1.2",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2"
+  }
+}
