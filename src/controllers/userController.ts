@@ -49,22 +49,9 @@ export async function store(
     }>,
     reply: FastifyReply
 ) {
-    try {
-        const user = await createUser(request.body);
+    const user = await createUser(request.body);
 
-        return reply.status(201).send(user);
-    } catch (error) {
-        if (
-            error instanceof Error &&
-            error.message === 'Email already exists'
-        ) {
-            return reply.status(409).send({
-                message: error.message
-            });
-        }
-
-        throw error;
-    }
+    return reply.status(201).send(user);
 }
     
 export async function update(
@@ -74,33 +61,14 @@ export async function update(
     }>,
     reply: FastifyReply
 ) {
-    try {
-        const id = Number(request.params.id);
+    const id = Number(request.params.id);
 
-        const user = await updateUser(
-            id,
-            request.body
-        );
+    const user = await updateUser(
+        id,
+        request.body
+    );
 
-        if (!user) {
-            return reply.status(404).send({
-                message: 'User not found'
-            });
-        }
-
-        return reply.send(user);
-    } catch (error) {
-        if (
-            error instanceof Error &&
-            error.message === 'Email already exists'
-        ) {
-            return reply.status(409).send({
-                message: error.message
-            });
-        }
-
-        throw error;
-    }
+    return reply.send(user);
 }
 
 export async function destroy(

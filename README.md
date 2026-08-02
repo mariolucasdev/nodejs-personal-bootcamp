@@ -1,40 +1,72 @@
-# Perguntas
+# Node.js Personal Bootcamp
 
+Repositório de estudos de Node.js — uma jornada aula a aula, dos conceitos básicos do runtime até uma API REST com Fastify, PostgreSQL e Docker.
 
-## 1. O que é Node.js?
+## Stack
 
-Resposta esperada:
+- **Node.js + TypeScript** (ESM)
+- **Fastify 5** — framework HTTP
+- **PostgreSQL 17** — banco de dados (driver `pg`)
+- **Docker + Docker Compose** — containerização da API e do banco
 
-Node.js é um runtime JavaScript baseado no V8 que permite executar JavaScript fora do navegador e fornece APIs para interação com recursos do sistema.
+## Aulas
 
-## 2. Node.js é uma linguagem?
+| Aula | Tema | Material |
+| ---- | ---- | -------- |
+| 01 | Node.js, NPM e TypeScript — conceitos básicos e estrutura inicial do projeto | [docs/lesson-1.md](docs/lesson-1.md) |
+| 02 | Assíncrono: Promises, async/await, event loop, call stack e microtasks | [docs/lesson-2.md](docs/lesson-2.md) |
+| 03 | HTTP, REST e a primeira API em Node.js puro | [docs/lesson-3.md](docs/lesson-3.md) |
+| 04 | Fastify: saindo do Node.js puro | [docs/lesson-4.md](docs/lesson-4.md) |
+| 05 | CRUD completo, PostgreSQL, Docker e repository pattern | [docs/lesson-5.md](docs/lesson-5.md) |
+| 06 | Dockerização da API | [docs/lesson-6.md](docs/lesson-6.md) |
+| 07 | Validação, schemas do Fastify e tratamento de erros | [docs/lesson-7.md](docs/lesson-7.md) |
 
-❌ Não.
+## API
 
-JavaScript é a linguagem.
+| Método | Rota | Descrição |
+| ------ | ---- | --------- |
+| GET | `/health` | Healthcheck da aplicação |
+| GET | `/users` | Lista usuários |
+| GET | `/users/:id` | Busca usuário por id |
+| POST | `/users` | Cria usuário |
+| PUT | `/users/:id` | Atualiza usuário |
+| DELETE | `/users/:id` | Remove usuário |
 
-Node.js é o runtime.
+## Estrutura do projeto
 
-## 3. Node.js é um framework?
+```
+src/
+├── config/         # Conexão com o banco (pg)
+├── controllers/    # Camada HTTP (request/response)
+├── errors/         # Erros da aplicação (AppError)
+├── repositories/   # Acesso a dados (repository pattern)
+├── routes/         # Registro de rotas e schemas
+├── schemas/        # Schemas de validação do Fastify
+├── services/       # Regras de negócio
+├── types/          # Tipos TypeScript
+└── server.ts       # Entrypoint da aplicação
+```
 
-❌ Não.
+## Como rodar
 
-Fastify, Express e NestJS são exemplos de frameworks.
+### Com Docker (recomendado)
 
-## 4. O que é NPM?
+```bash
+docker compose up --build
+```
 
-É o gerenciador de pacotes/ecossistema de pacotes usado para instalar dependências e executar scripts de projetos Node.
+- API: http://localhost:3000
+- PostgreSQL: `localhost:5432` (db `node_bootcamp`, user/senha `postgres`)
 
-## 5. Para que serve package.json?
+### Local
 
-É o manifesto do projeto, contendo metadados, scripts e dependências.
+Suba apenas o banco pelo Docker e rode a API na máquina:
 
-## 6. Para que serve TypeScript?
+```bash
+docker compose up -d postgres
+npm install
+npm run build
+npm start
+```
 
-Adiciona tipagem estática e recursos de desenvolvimento ao JavaScript, sendo normalmente convertido/transpilado para JavaScript antes da execução.
-
-## 7. Node executa .ts diretamente?
-
-Para o nosso fluxo tradicional:
-
-não.
+Variáveis de ambiente usadas pela API (via `dotenv`): `PORT`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`.

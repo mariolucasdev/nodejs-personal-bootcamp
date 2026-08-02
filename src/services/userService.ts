@@ -5,6 +5,8 @@ import type {
 
 import * as userRepository
     from '../repositories/userRepository.js';
+    
+import { AppError } from '../errors/AppError.js';
 
 
 export async function getUsers(): Promise<User[]> {
@@ -45,9 +47,12 @@ export async function createUser(
     const exists = await emailExists(data.email);
 
     if (exists) {
-        throw new Error('Email already exists');
+        throw new AppError(
+            'Email already exists',
+            409
+        );
     }
-
+        
     return userRepository.create(data);
 }
 
@@ -60,7 +65,10 @@ export async function updateUser(
     const user = await getUserById(id);
 
     if (!user) {
-        throw new Error('User not found');
+        throw new AppError(
+            'User not found',
+            404
+        );
     }
 
     const existsEmail = await emailExists(
@@ -69,9 +77,12 @@ export async function updateUser(
     );
 
     if (existsEmail) {
-        throw new Error('Email already exists');
+        throw new AppError(
+            'Email already exists',
+            409
+        );
     }
-
+        
     return userRepository.update(id, data);
 }
 
