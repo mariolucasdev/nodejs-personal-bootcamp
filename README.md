@@ -25,6 +25,7 @@ Repositório de estudos de Node.js — uma jornada aula a aula, dos conceitos b�
 | 08 | Autenticação com JWT e bcrypt | [docs/lesson-8.md](docs/lesson-8.md) |
 | 09 | Testes automatizados com Vitest | [docs/lesson-9.md](docs/lesson-9.md) |
 | 10 | Docker em produção: multi-stage build | [docs/lesson-10.md](docs/lesson-10.md) |
+| 11 | Migrations com SQL puro | [docs/lesson-11.md](docs/lesson-11.md) |
 
 ## API
 
@@ -44,9 +45,11 @@ Rotas com 🔒 exigem o header `Authorization: Bearer <token>` (token obtido no 
 ## Estrutura do projeto
 
 ```
+migrations/         # Migrations em SQL puro (001_..., 002_...)
 src/
 ├── config/         # Conexão com o banco (pg)
 ├── controllers/    # Camada HTTP (request/response)
+├── database/       # Runner de migrations
 ├── errors/         # Erros da aplicação (AppError)
 ├── repositories/   # Acesso a dados (repository pattern)
 ├── routes/         # Registro de rotas e schemas
@@ -76,11 +79,13 @@ Suba apenas o banco pelo Docker e rode a API na máquina:
 ```bash
 docker compose up -d postgres
 npm install
+cp .env.example .env
 npm run build
+npm run migrate
 npm start
 ```
 
-Variáveis de ambiente usadas pela API (via `dotenv`): `PORT`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `JWT_SECRET`.
+As variáveis de ambiente ficam documentadas em [.env.example](.env.example): `PORT`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `JWT_SECRET`.
 
 ## Testes
 

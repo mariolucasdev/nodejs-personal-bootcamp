@@ -5,6 +5,7 @@
   "scripts": {
     "build": "tsc",
     "start": "node dist/server.js",
+    "migrate": "node dist/database/migrate.js",
     "test": "vitest run",
     "test:watch": "vitest"
   },
