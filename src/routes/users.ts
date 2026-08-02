@@ -15,6 +15,12 @@ import {
 } from '../schemas/userSchema.js';
 
 export const userRoutes: FastifyPluginAsync = async (app) => {
+    
+    app.addHook(
+        'preHandler',
+        app.authenticate
+    );
+    
     app.get('/users', index);
     
     app.get('/users/:id', {

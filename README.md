@@ -6,6 +6,7 @@ Repositório de estudos de Node.js — uma jornada aula a aula, dos conceitos b�
 
 - **Node.js + TypeScript** (ESM)
 - **Fastify 5** — framework HTTP
+- **@fastify/jwt + bcrypt** — autenticação com JWT e hash de senhas
 - **PostgreSQL 17** — banco de dados (driver `pg`)
 - **Docker + Docker Compose** — containerização da API e do banco
 
@@ -20,17 +21,22 @@ Repositório de estudos de Node.js — uma jornada aula a aula, dos conceitos b�
 | 05 | CRUD completo, PostgreSQL, Docker e repository pattern | [docs/lesson-5.md](docs/lesson-5.md) |
 | 06 | Dockerização da API | [docs/lesson-6.md](docs/lesson-6.md) |
 | 07 | Validação, schemas do Fastify e tratamento de erros | [docs/lesson-7.md](docs/lesson-7.md) |
+| 08 | Autenticação com JWT e bcrypt | [docs/lesson-8.md](docs/lesson-8.md) |
 
 ## API
 
-| Método | Rota | Descrição |
-| ------ | ---- | --------- |
-| GET | `/health` | Healthcheck da aplicação |
-| GET | `/users` | Lista usuários |
-| GET | `/users/:id` | Busca usuário por id |
-| POST | `/users` | Cria usuário |
-| PUT | `/users/:id` | Atualiza usuário |
-| DELETE | `/users/:id` | Remove usuário |
+| Método | Rota | Auth | Descrição |
+| ------ | ---- | ---- | --------- |
+| GET | `/health` | — | Healthcheck da aplicação |
+| POST | `/auth/register` | — | Registra usuário (senha com hash bcrypt) |
+| POST | `/auth/login` | — | Autentica e retorna o token JWT |
+| GET | `/users` | 🔒 | Lista usuários |
+| GET | `/users/:id` | 🔒 | Busca usuário por id |
+| POST | `/users` | 🔒 | Cria usuário |
+| PUT | `/users/:id` | 🔒 | Atualiza usuário |
+| DELETE | `/users/:id` | 🔒 | Remove usuário |
+
+Rotas com 🔒 exigem o header `Authorization: Bearer <token>` (token obtido no login).
 
 ## Estrutura do projeto
 
@@ -69,4 +75,4 @@ npm run build
 npm start
 ```
 
-Variáveis de ambiente usadas pela API (via `dotenv`): `PORT`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`.
+Variáveis de ambiente usadas pela API (via `dotenv`): `PORT`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `JWT_SECRET`.

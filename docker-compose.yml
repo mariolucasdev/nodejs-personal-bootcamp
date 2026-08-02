@@ -17,6 +17,7 @@ services:
       DB_NAME: node_bootcamp
       DB_USER: postgres
       DB_PASSWORD: postgres
+      JWT_SECRET: uma-chave-super-secreta-mude-isso
 
     depends_on:
       - postgres
@@ -25,8 +26,6 @@ services:
     image: postgres:17
 
     container_name: node_bootcamp_postgres
-
-    restart: unless-stopped
 
     environment:
       POSTGRES_DB: node_bootcamp

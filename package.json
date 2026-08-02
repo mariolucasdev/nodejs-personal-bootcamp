@@ -18,11 +18,14 @@
   },
   "homepage": "https://github.com/mariolucasdev/nodejs-personal-bootcamp#readme",
   "devDependencies": {
+    "@types/bcrypt": "^6.0.0",
     "@types/node": "^26.1.2",
     "@types/pg": "^8.20.3",
     "typescript": "^7.0.2"
   },
   "dependencies": {
+    "@fastify/jwt": "^10.2.1",
+    "bcrypt": "^6.0.0",
     "dotenv": "^17.4.2",
     "fastify": "^5.11.0",
     "pg": "^8.22.0"

@@ -1,6 +1,8 @@
+import bcrypt from 'bcrypt';
+    
 import type {
-    CreateUserBody,
-    User
+    User,
+    CreateUserBody
 } from '../types/user.js';
 
 import * as userRepository
@@ -52,8 +54,16 @@ export async function createUser(
             409
         );
     }
-        
-    return userRepository.create(data);
+
+    const passwordHash = await bcrypt.hash(
+        data.password,
+        12
+    );
+
+       return userRepository.create(
+        data,
+        passwordHash
+    );
 }
 
 
