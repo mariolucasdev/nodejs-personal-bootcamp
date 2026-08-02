@@ -1,31 +1,42 @@
-import type { CreateUserBody, User } from '../types/user.js';
+import type {
+    CreateUserBody,
+    User
+} from '../types/user.js';
 
-const users: User[] = [
-    {
-        id: 1,
-        name: 'Mário',
-        email: 'mario@example.com'
-    },
-    {
-        id: 2,
-        name: 'João',
-        email: 'joao@example.com'
-    }
-];
+import * as userRepository
+    from '../repositories/userRepository.js';
+
 
 export async function getUsers(): Promise<User[]> {
-    return users;
+    return userRepository.findAll();
 }
 
-export async function getUserById(id: number): Promise<User | null> {
-    const user = users.find((user) => user.id === id);
 
-    return user ?? null;
+export async function getUserById(
+    id: number
+): Promise<User | null> {
+    return userRepository.findById(id);
 }
 
-export async function emailExists(email: string): Promise<boolean> {
-    return users.some((user) => user.email === email);
+
+async function emailExists(
+    email: string,
+    ignoreUserId?: number
+): Promise<boolean> {
+
+    const user = await userRepository.findByEmail(email);
+
+    if (!user) {
+        return false;
+    }
+
+    if (ignoreUserId && user.id === ignoreUserId) {
+        return false;
+    }
+
+    return true;
 }
+
 
 export async function createUser(
     data: CreateUserBody
@@ -37,60 +48,37 @@ export async function createUser(
         throw new Error('Email already exists');
     }
 
-    const user: User = {
-        id: users.length + 1,
-        name: data.name,
-        email: data.email
-    };
-
-    users.push(user);
-
-    return user;
+    return userRepository.create(data);
 }
-    
+
+
 export async function updateUser(
     id: number,
     data: CreateUserBody
 ): Promise<User | null> {
-    const userIndex = users.findIndex(
-        (user) => user.id === id
-    );
 
-    if (userIndex === -1) {
-        return null;
+    const user = await getUserById(id);
+
+    if (!user) {
+        throw new Error('User not found');
     }
 
-    const emailAlreadyExists = users.some(
-        (user) =>
-            user.email === data.email &&
-            user.id !== id
+    const existsEmail = await emailExists(
+        data.email,
+        id
     );
 
-    if (emailAlreadyExists) {
+    if (existsEmail) {
         throw new Error('Email already exists');
     }
 
-    users[userIndex] = {
-        id,
-        name: data.name,
-        email: data.email
-    };
-
-    return users[userIndex];
+    return userRepository.update(id, data);
 }
+
 
 export async function deleteUser(
     id: number
 ): Promise<boolean> {
-    const userIndex = users.findIndex(
-        (user) => user.id === id
-    );
 
-    if (userIndex === -1) {
-        return false;
-    }
-
-    users.splice(userIndex, 1);
-
-    return true;
+    return userRepository.remove(id);
 }

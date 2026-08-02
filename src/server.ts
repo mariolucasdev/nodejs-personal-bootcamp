@@ -1,4 +1,6 @@
 import Fastify from 'fastify'
+import { pool } from './config/database.js';
+
 import { userRoutes } from './routes/users.js';
 
 const app = Fastify({
@@ -6,9 +8,11 @@ const app = Fastify({
 });
 
 app.get('/health', async () => {
+    const result = await pool.query('SELECT NOW()');
+
     return {
-      status: 'ok',
-      service: 'backend'
+        status: 'ok',
+        database: result.rows[0]
     };
 });
 
