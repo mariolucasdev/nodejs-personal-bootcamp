@@ -7,7 +7,7 @@ Repositório de estudos de Node.js — uma jornada aula a aula, dos conceitos b�
 - **Node.js + TypeScript** (ESM)
 - **Fastify 5** — framework HTTP
 - **@fastify/jwt + bcrypt** — autenticação com JWT e hash de senhas
-- **PostgreSQL 17** — banco de dados (driver `pg`)
+- **PostgreSQL 16** — banco de dados (driver `pg`)
 - **Vitest** — testes automatizados
 - **Docker + Docker Compose** — containerização da API e do banco
 
@@ -24,6 +24,7 @@ Repositório de estudos de Node.js — uma jornada aula a aula, dos conceitos b�
 | 07 | Validação, schemas do Fastify e tratamento de erros | [docs/lesson-7.md](docs/lesson-7.md) |
 | 08 | Autenticação com JWT e bcrypt | [docs/lesson-8.md](docs/lesson-8.md) |
 | 09 | Testes automatizados com Vitest | [docs/lesson-9.md](docs/lesson-9.md) |
+| 10 | Docker em produção: multi-stage build | [docs/lesson-10.md](docs/lesson-10.md) |
 
 ## API
 
