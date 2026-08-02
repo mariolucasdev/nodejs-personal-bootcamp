@@ -101,5 +101,14 @@ export async function deleteUser(
     id: number
 ): Promise<boolean> {
 
+    const userExists = await getUserById(id);
+
+    if (!userExists) {
+        throw new AppError(
+            'User not found',
+            404
+        );
+    }
+
     return userRepository.remove(id);
 }

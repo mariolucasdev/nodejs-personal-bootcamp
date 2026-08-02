@@ -8,6 +8,7 @@ Repositório de estudos de Node.js — uma jornada aula a aula, dos conceitos b�
 - **Fastify 5** — framework HTTP
 - **@fastify/jwt + bcrypt** — autenticação com JWT e hash de senhas
 - **PostgreSQL 17** — banco de dados (driver `pg`)
+- **Vitest** — testes automatizados
 - **Docker + Docker Compose** — containerização da API e do banco
 
 ## Aulas
@@ -22,6 +23,7 @@ Repositório de estudos de Node.js — uma jornada aula a aula, dos conceitos b�
 | 06 | Dockerização da API | [docs/lesson-6.md](docs/lesson-6.md) |
 | 07 | Validação, schemas do Fastify e tratamento de erros | [docs/lesson-7.md](docs/lesson-7.md) |
 | 08 | Autenticação com JWT e bcrypt | [docs/lesson-8.md](docs/lesson-8.md) |
+| 09 | Testes automatizados com Vitest | [docs/lesson-9.md](docs/lesson-9.md) |
 
 ## API
 
@@ -50,7 +52,9 @@ src/
 ├── schemas/        # Schemas de validação do Fastify
 ├── services/       # Regras de negócio
 ├── types/          # Tipos TypeScript
-└── server.ts       # Entrypoint da aplicação
+├── app.ts          # Instância do Fastify (buildApp)
+└── server.ts       # Entrypoint (buildApp + listen)
+tests/              # Testes (Vitest)
 ```
 
 ## Como rodar
@@ -76,3 +80,12 @@ npm start
 ```
 
 Variáveis de ambiente usadas pela API (via `dotenv`): `PORT`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `JWT_SECRET`.
+
+## Testes
+
+```bash
+npm test            # roda a suíte uma vez
+npm run test:watch  # modo watch
+```
+
+Os testes usam mocks do repository (unitários) e `app.inject()` do Fastify (rotas), sem precisar de banco nem servidor rodando.
