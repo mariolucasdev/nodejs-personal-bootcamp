@@ -24,8 +24,8 @@ services:
       JWT_SECRET: super-secret-key-change-me
 
     depends_on:
-      postgres:
-        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
 
   postgres:
     image: postgres:16-alpine
@@ -48,6 +48,21 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
+  migrate:
+    build:
+      context: .
+    command: npm run migrate
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: node_bootcamp
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      JWT_SECRET: ${JWT_SECRET}
 
 volumes:
   postgres_data:

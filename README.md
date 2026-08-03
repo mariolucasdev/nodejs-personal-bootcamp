@@ -69,6 +69,8 @@ tests/              # Testes (Vitest)
 docker compose up --build
 ```
 
+O compose sobe o Postgres, espera o healthcheck, roda as migrations (serviço `migrate`) e só então inicia a API.
+
 - API: http://localhost:3000
 - PostgreSQL: `localhost:5432` (db `node_bootcamp`, user/senha `postgres`)
 

@@ -11,3 +11,6 @@
 - Script npm run migrate
 - COPY migrations no Dockerfile (migrations dentro do container)
 - .env.example como modelo das variáveis de ambiente
+- Serviço migrate no docker-compose (command: npm run migrate)
+- depends_on encadeado: postgres (healthy) → migrate → api
+- condition: service_completed_successfully (API só sobe após migrations)
