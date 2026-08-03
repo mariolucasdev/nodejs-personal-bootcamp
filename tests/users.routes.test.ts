@@ -14,7 +14,7 @@ describe('Health Route', () => {
 
         const response = await app.inject({
             method: 'GET',
-            url: '/health'
+            url: '/health/live'
         });
 
         expect(response.statusCode).toBe(200);

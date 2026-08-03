@@ -1,5 +1,6 @@
 import Fastify from 'fastify';
 import fastifyJwt from '@fastify/jwt';
+import crypto from 'node:crypto';
 
 import { pool } from './config/database.js';
 import { AppError } from './errors/AppError.js';
@@ -10,7 +11,13 @@ import { userRoutes } from './routes/users.js';
 export function buildApp() {
 
     const app = Fastify({
-        logger: true
+        logger: {
+            level: process.env.LOG_LEVEL ?? 'info'
+        },
+        genReqId: (request) => {
+            return request.headers['x-request-id']?.toString()
+                ?? crypto.randomUUID();
+        }
     });
 
     app.setErrorHandler((error, request, reply) => {
@@ -59,9 +66,18 @@ export function buildApp() {
         }
     );
     
-    app.get('/health', async () => {
+    app.get('/health/live', async () => {
         return {
+            status: 'ok'
+        };
+    });
+    
+    app.get('/health/ready', async () => {
+        await pool.query('SELECT 1');
+
+           return {
             status: 'ok',
+            database: 'connected'
         };
     });
 

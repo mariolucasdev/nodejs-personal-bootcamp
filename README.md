@@ -26,12 +26,14 @@ Repositório de estudos de Node.js — uma jornada aula a aula, dos conceitos b�
 | 09 | Testes automatizados com Vitest | [docs/lesson-9.md](docs/lesson-9.md) |
 | 10 | Docker em produção: multi-stage build | [docs/lesson-10.md](docs/lesson-10.md) |
 | 11 | Migrations com SQL puro | [docs/lesson-11.md](docs/lesson-11.md) |
+| 12 | Produção: logs, request ID, health probes e graceful shutdown | [docs/lesson-12.md](docs/lesson-12.md) |
 
 ## API
 
 | Método | Rota | Auth | Descrição |
 | ------ | ---- | ---- | --------- |
-| GET | `/health` | — | Healthcheck da aplicação |
+| GET | `/health/live` | — | Liveness probe (processo de pé) |
+| GET | `/health/ready` | — | Readiness probe (testa conexão com o banco) |
 | POST | `/auth/register` | — | Registra usuário (senha com hash bcrypt) |
 | POST | `/auth/login` | — | Autentica e retorna o token JWT |
 | GET | `/users` | 🔒 | Lista usuários |
@@ -87,7 +89,7 @@ npm run migrate
 npm start
 ```
 
-As variáveis de ambiente ficam documentadas em [.env.example](.env.example): `PORT`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `JWT_SECRET`.
+As variáveis de ambiente ficam documentadas em [.env.example](.env.example): `PORT`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `JWT_SECRET` — e opcionalmente `LOG_LEVEL` (padrão `info`).
 
 ## Testes
 
