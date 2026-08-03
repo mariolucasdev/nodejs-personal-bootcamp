@@ -9,6 +9,7 @@ Repositório de estudos de Node.js — uma jornada aula a aula, dos conceitos b�
 - **@fastify/jwt + bcrypt** — autenticação com JWT e hash de senhas
 - **PostgreSQL 16** — banco de dados (driver `pg`)
 - **Vitest** — testes automatizados
+- **GitHub Actions** — CI (build e testes a cada push/PR)
 - **Docker + Docker Compose** — containerização da API e do banco
 
 ## Aulas
@@ -27,6 +28,7 @@ Repositório de estudos de Node.js — uma jornada aula a aula, dos conceitos b�
 | 10 | Docker em produção: multi-stage build | [docs/lesson-10.md](docs/lesson-10.md) |
 | 11 | Migrations com SQL puro | [docs/lesson-11.md](docs/lesson-11.md) |
 | 12 | Produção: logs, request ID, health probes e graceful shutdown | [docs/lesson-12.md](docs/lesson-12.md) |
+| 13 | CI com GitHub Actions | [docs/lesson-13.md](docs/lesson-13.md) |
 
 ## API
 
